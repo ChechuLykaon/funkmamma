@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FunkMamma · Tu diario urbano</title>
+<meta name="description" content="FunkMamma, tu diario urbano desde 2010: hip hop, reggae, dub y dancehall. Noticias, lanzamientos, agenda de conciertos y Archivo 17 años.">
+<meta name="theme-color" content="#0b4da2">
+<link rel="canonical" href="https://chechulykaon.github.io/funkmamma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FunkMamma · Tu diario urbano">
+<meta property="og:title" content="FunkMamma · Tu diario urbano">
+<meta property="og:description" content="Hip hop, reggae, dub y dancehall: noticias, agenda y Archivo 17 años. Desde 2010.">
+<meta property="og:url" content="https://chechulykaon.github.io/funkmamma/">
+<meta property="og:image" content="https://chechulykaon.github.io/funkmamma/assets/LOGO-A_FKM0418.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/LOGO-A_FKM0418.png">
+<link rel="apple-touch-icon" href="assets/LOGO-A_FKM0418.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f7f3ea; --tinta:#17130c; --azul:#0b4da2; --celeste:#7cc7e8;
+  --rojo:#c1271b; --crema:#efe3cb; --amarillo:#f2b705; --linea:#17130c;
+  --nav-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font-family:Archivo,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.mono{font-family:"Space Mono",ui-monospace,monospace}
+h1,h2,h3,.titular{font-family:Anton,Oswald,"Archivo Black",sans-serif;font-weight:400;
+  text-transform:uppercase;line-height:.98;letter-spacing:.01em;margin:0}
+
+/* Cabecera */
+header.top{border-bottom:4px solid var(--linea);background:var(--papel);
+  position:sticky;top:0;z-index:20}
+.top-in{display:flex;align-items:center;gap:12px;padding:10px 0 8px}
+.top img.logo{height:52px;width:auto;display:block}
+.top .lema{font-weight:800;letter-spacing:.22em;font-size:11px;text-transform:uppercase;color:var(--azul)}
+.top .fecha{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase}
+.top .sp{flex:1}
+.btn{appearance:none;border:2px solid var(--tinta);background:var(--tinta);color:#fff;
+  font:inherit;font-weight:800;font-size:13px;padding:9px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.btn.alt{background:transparent;color:var(--tinta)}
+.btn:active{transform:translateY(1px)}
+#btn-instalar{display:none}
+.filete{border-top:1px solid var(--linea);margin-top:2px}
+
+/* Etiquetas de categoría */
+.tag{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:800;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px}
+.tag svg{width:15px;height:15px;flex:none}
+
+/* Tarjetas */
+.card{display:block;text-decoration:none;border:2px solid var(--tinta);background:#fff;margin:14px 0}
+.card .arte{height:150px;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:12px;color:#fff;position:relative;overflow:hidden}
+.card .arte svg.big{width:92px;height:92px;opacity:.92}
+.card .arte .tema{font-family:"Space Mono",monospace;font-size:12px;font-weight:700;
+  background:rgba(0,0,0,.55);padding:4px 8px;max-width:70%}
+.card .cuerpo{padding:14px}
+.card h3{font-size:26px;margin:8px 0 6px}
+.card p{margin:0;color:#3d362a;line-height:1.45}
+.card .meta{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;margin-top:10px}
+.destacada .arte{height:230px}
+.destacada h3{font-size:40px}
+.seccion{margin:30px 0 4px;border-top:4px solid var(--linea);padding-top:10px}
+.seccion h2{font-size:30px}
+.seccion .sub{font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase;margin-top:4px}
+
+/* Bloque agenda base B */
+.bloque-b{background:var(--tinta);color:#f4efe2;margin:26px -16px 0;padding:22px 16px 8px}
+.bloque-b h2{color:#fff;font-size:32px}
+.bloque-b .sub{color:var(--celeste);font-family:"Space Mono",monospace;font-size:12px;text-transform:uppercase}
+.ticket{display:flex;text-decoration:none;border:2px solid #f4efe2;margin:14px 0;background:#211b11;color:#f4efe2}
+.ticket .fecha-t{background:var(--rojo);color:#fff;font-family:"Space Mono",monospace;font-weight:700;
+  writing-mode:vertical-rl;transform:rotate(180deg);padding:12px 8px;font-size:13px;letter-spacing:.1em;text-align:center}
+.ticket .cuerpo{padding:14px}
+.ticket h3{font-size:26px;color:#fff;margin:6px 0}
+.ticket p{margin:0;color:#d8d0bd;line-height:1.45}
+.ticket .meta{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;color:var(--celeste);margin-top:8px}
+
+/* Bloque archivo base C */
+.bloque-c{background:var(--crema);margin:26px -16px 0;padding:22px 16px 8px;border-top:4px solid var(--linea)}
+.bloque-c h2{font-size:32px}
+.vinilo{width:110px;height:110px;border-radius:50%;flex:none;
+  background:radial-gradient(circle,var(--amarillo) 0 18%,#17130c 19% 34%,#2c2517 35% 52%,#17130c 53% 72%,#2c2517 73% 88%,#17130c 89%)}
+.archivo-cab{display:flex;gap:16px;align-items:center}
+
+/* Categorías */
+.grid-cat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cat{display:block;text-decoration:none;border:2px solid var(--tinta);background:#fff}
+.cat .color{height:74px;display:flex;align-items:center;justify-content:center}
+.cat .color svg{width:42px;height:42px}
+.cat .nombre{font-family:Anton,Oswald,sans-serif;text-transform:uppercase;font-size:18px;padding:9px 10px;line-height:1.05}
+.cat .cuenta{font-family:"Space Mono",monospace;font-size:11px;padding:0 10px 10px;text-transform:uppercase}
+
+/* Filtros / buscador */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{appearance:none;border:2px solid var(--tinta);background:#fff;color:var(--tinta);
+  font:inherit;font-weight:800;font-size:12px;padding:7px 11px;cursor:pointer;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.buscador{width:100%;font:inherit;font-size:17px;padding:13px;border:2px solid var(--tinta);background:#fff;margin:14px 0 4px}
+.vacio{border:2px dashed var(--tinta);padding:20px;text-align:center;font-family:"Space Mono",monospace;font-size:13px;margin:16px 0;background:#fff}
+
+/* Artículo */
+.art{padding:18px 0 8px}
+.art h1{font-size:44px;margin:12px 0 10px}
+.art .entradilla{font-size:18px;line-height:1.5;font-weight:600}
+.art .arte{height:210px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;color:#fff;margin:16px 0;border:2px solid var(--tinta)}
+.art .arte svg.big{width:110px;height:110px}
+.art .arte .tema{font-family:"Space Mono",monospace;font-weight:700;background:rgba(0,0,0,.55);padding:5px 9px;font-size:13px;max-width:72%}
+.art p.cuerpo{font-size:17px;line-height:1.65}
+.datos{border:2px solid var(--tinta);background:#fff;margin:20px 0}
+.datos h2{font-size:18px;padding:10px 14px;border-bottom:2px solid var(--tinta);background:var(--papel)}
+.datos table{width:100%;border-collapse:collapse;font-family:"Space Mono",monospace;font-size:13px}
+.datos th,.datos td{text-align:left;padding:9px 14px;border-bottom:1px solid #d9d2c0;vertical-align:top}
+.datos th{text-transform:uppercase;width:38%}
+.musica{border-left:8px solid var(--azul);background:#fff;padding:12px 14px;margin:18px 0;font-weight:600}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.menciones a{font-weight:800;color:var(--azul);text-decoration:none;margin-right:12px}
+.volver{font-family:"Space Mono",monospace;font-size:13px;font-weight:700;text-transform:uppercase;text-decoration:none}
+
+/* Línea de tiempo */
+.timeline{margin:18px 0;border-left:4px solid var(--tinta);padding-left:18px}
+.timeline .hito{position:relative;padding:0 0 20px}
+.timeline .hito::before{content:"";position:absolute;left:-27px;top:4px;width:14px;height:14px;
+  border-radius:50%;background:var(--amarillo);border:3px solid var(--tinta)}
+.timeline .anio{font-family:Anton,Oswald,sans-serif;font-size:26px}
+.timeline p{margin:4px 0 0;line-height:1.5}
+
+/* Pie y navegación */
+footer{margin:36px 0 10px;border-top:4px solid var(--linea);padding-top:16px;text-align:center}
+footer img.logo{height:64px;width:auto}
+footer .social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+footer .social a{border:2px solid var(--tinta);padding:8px 12px;font-weight:800;font-size:13px;text-decoration:none;text-transform:uppercase;background:#fff}
+footer p{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tinta);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom a{color:#cfc7b2;text-decoration:none;text-align:center;padding:9px 2px 8px;
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+nav.bottom a svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+nav.bottom a[aria-current="page"]{color:#fff;box-shadow:inset 0 4px 0 var(--amarillo)}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 16px);transform:translateX(-50%) translateY(20px);
+  background:var(--tinta);color:#fff;font-weight:700;padding:11px 16px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:40;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (min-width:640px){.grid-cat{grid-template-columns:repeat(3,1fr)}.art h1{font-size:56px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Módulos guía: subcategorías, formularios, archivo, glosario */
+.subchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.subchip{font-family:"Space Mono",monospace;font-size:11px;border:1.5px solid var(--tinta);
+  padding:3px 8px;background:#fff;text-transform:uppercase}
+button.subchip{cursor:pointer;font-weight:700}
+button.subchip[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.cat .subs{padding:0 10px 10px;display:flex;gap:5px;flex-wrap:wrap}
+.cat .subs span{font-family:"Space Mono",monospace;font-size:10px;border:1px solid #b9b09a;padding:2px 6px;text-transform:uppercase}
+.bloque{border:2px solid var(--tinta);background:#fff;padding:16px;margin:22px 0}
+.bloque h2{font-size:26px;margin-bottom:6px}
+.bloque p{line-height:1.55}
+.bloque.oscuro{background:var(--tinta);color:#f4efe2}
+.bloque.oscuro h2{color:#fff}
+.campo{margin:12px 0}
+.campo label{display:block;font-family:"Space Mono",monospace;font-size:12px;
+  text-transform:uppercase;margin-bottom:5px;font-weight:700}
+.campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:16px;
+  padding:11px;border:2px solid var(--tinta);background:#fff;color:var(--tinta)}
+.campo textarea{min-height:110px}
+.salida{display:none;margin-top:14px}
+.salida textarea{width:100%;min-height:150px;font-family:"Space Mono",monospace;
+  font-size:13px;padding:11px;border:2px dashed var(--tinta);background:var(--papel)}
+.joya{display:flex;gap:12px;align-items:center;border:2px solid var(--tinta);background:#fff;
+  padding:12px;margin:10px 0;text-decoration:none}
+.joya .anio{font-family:Anton,Oswald,sans-serif;font-size:24px;flex:none;width:58px;text-align:center}
+.joya h3{font-size:19px}
+.joya .meta{font-family:"Space Mono",monospace;font-size:11px;text-transform:uppercase;margin-top:4px}
+.joya .play{margin-left:auto;font-size:22px;flex:none}
+details.termino{border:2px solid var(--tinta);background:#fff;margin:10px 0;padding:12px 14px}
+details.termino summary{cursor:pointer;font-family:Anton,Oswald,sans-serif;
+  text-transform:uppercase;font-size:19px}
+details.termino p{line-height:1.55;margin:10px 0 2px}
+.ficha{border-left:8px solid var(--amarillo);background:#fff;padding:12px 14px;margin:12px 0}
+.ficha h3{font-size:21px;margin-bottom:6px}
+.ficha p{margin:0;line-height:1.55}
+.voto{display:block;width:100%;text-align:left;margin:8px 0}
+.voto[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.escuchar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+select.ciudad{font:inherit;font-weight:800;padding:9px;border:2px solid var(--tinta);background:#fff}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#/" aria-label="FunkMamma, inicio"><img class="logo" src="assets/LOGO-A_FKM0418.png" alt="FunkMamma · Tu diario urbano"></a>
+    <div>
+      <div class="lema">Tu diario urbano</div>
+      <div class="fecha" id="fecha-hoy"></div>
+    </div>
+    <div class="sp"></div>
+    <button class="btn" id="btn-instalar" type="button">Instalar la app</button>
+  </div>
+  <div class="filete"></div>
+</header>
+
+<main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
+
+<footer class="wrap">
+  <img class="logo" src="assets/LOGO-A_FKM0418.png" alt="FunkMamma">
+  <div class="social">
+    <a href="https://www.instagram.com/funkmamma/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/share/1HRkX7vZPF/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://youtube.com/@funkmammayoutv" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <button class="btn alt" id="btn-instalar-2" type="button" style="display:none">Instalar la app</button>
+  <p>FunkMamma · Tu diario urbano · Desde 2010</p>
+</footer>
+
+<nav class="bottom" aria-label="Secciones">
+  <div class="in" id="nav"></div>
+</nav>
+<div id="toast" role="status"></div>
+
+<script src="articulos.js"></script>
+<script>
+(function(){
+"use strict";
+var CATS=window.FUNKMAMMA_CATEGORIAS, ARTS=window.FUNKMAMMA_ARTICULOS;
+var TRANS=window.FUNKMAMMA_TRANSVERSAL, SPOTS=window.FUNKMAMMA_SPOTS||[];
+var TIPOS_SPOT=window.FUNKMAMMA_TIPOS_SPOT, GLOSARIO=window.FUNKMAMMA_GLOSARIO;
+var CONEXIONES=window.FUNKMAMMA_CONEXIONES, DIY=window.FUNKMAMMA_DIY;
+var ARCHIVO=window.FUNKMAMMA_ARCHIVO;
+var CANAL="https://youtube.com/@funkmammayoutv";
+var app=document.getElementById("app");
+var estado={agendaCat:"",agendaCiudad:"",radarCiudad:"",catId:"",catSub:"",
+  archTipo:"",archAnio:"",spotTipo:"",spotCiudad:"",buscarTag:"",editarIntereses:false};
+
+var ICONOS={
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>',
+ guitar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6-2-1 6-4 4"/><circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.6"/><path d="M12 12l3-3"/></svg>',
+ speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="10" height="18"/><circle cx="9" cy="14" r="3"/><circle cx="9" cy="7" r="1"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ horn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10v4h4l9 6V4L7 10H3z"/><path d="M19 9l2-2M19 15l2 2"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>',
+ court:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14"/><circle cx="12" cy="12" r="3"/><path d="M2 9h4v6H2M22 9h-4v6h4"/></svg>',
+ spray:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4.5 6 8.2 6 11a6 6 0 1 1-12 0c0-2.8 3-6.5 6-11z"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3z"/><circle cx="8" cy="8" r="1.6"/></svg>',
+ vinyl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9v11h14V9"/></svg>',
+ ticket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>'
+};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];return CATS[0];}
+function tag(a){var c=cat(a.categoria);
+ return '<span class="tag" style="background:'+c.color+';color:'+c.texto+'">'+ICONOS[c.icono]+
+  esc(c.nombre)+(a.subtipo?" · "+esc(a.subtipo):"")+"</span>";}
+function arte(a){var c=cat(a.categoria);
+ return '<div class="arte" style="background:'+c.color+';color:'+c.texto+'">'+
+  '<span class="tema">♪ '+esc(a.musica)+'</span>'+
+  ICONOS[c.icono].replace("<svg",'<svg class="big"')+"</div>";}
+function tarjeta(a,extra){
+ return '<a class="card '+(extra||"")+'" href="#/articulo/'+a.slug+'">'+arte(a)+
+  '<div class="cuerpo">'+tag(a)+"<h3>"+esc(a.titular)+"</h3><p>"+esc(a.entradilla)+"</p>"+
+  (a.subcategoria?'<div class="subchips"><span class="subchip">'+esc(a.subcategoria)+"</span>"+
+   (a.etiquetas||[]).slice(0,3).map(function(e){return '<span class="subchip">#'+esc(e)+"</span>";}).join("")+"</div>":"")+
+  '<div class="meta">'+esc(a.artista)+(a.ciudad?" · "+esc(a.ciudad):"")+
+  (a.fecha?" · "+esc(a.fecha):"")+"</div></div></a>";}
+function ticket(a){
+ return '<a class="ticket" href="#/articulo/'+a.slug+'">'+
+  '<div class="fecha-t">'+(a.ciudad?esc(a.ciudad).toUpperCase():"AGENDA")+'</div>'+
+  '<div class="cuerpo">'+tag(a)+"<h3>"+esc(a.titular)+"</h3><p>"+esc(a.entradilla)+"</p>"+
+  '<div class="meta">Fecha y sala por confirmar · Toca para la ficha</div></div></a>';}
+function chips(items,actual,attr){
+ return '<div class="chips" role="group">'+items.map(function(it){
+  return '<button class="chip" type="button" data-'+attr+'="'+esc(it[0])+
+   '" aria-pressed="'+(actual===it[0])+'">'+esc(it[1])+"</button>";}).join("")+"</div>";}
+function ciudades(){
+ var out=[];ARTS.forEach(function(a){if(a.ciudad&&out.indexOf(a.ciudad)<0)out.push(a.ciudad);});
+ SPOTS.forEach(function(s){if(s.ciudad&&out.indexOf(s.ciudad)<0)out.push(s.ciudad);});
+ return out;}
+
+/* Persistencia local: guardados, intereses, voto semanal */
+function leer(clave,def){try{var v=JSON.parse(localStorage.getItem(clave));return v==null?def:v;}catch(e){return def;}}
+function guardar(clave,v){try{localStorage.setItem(clave,JSON.stringify(v));}catch(e){}}
+var KEY_G="funkmamma-guardados",KEY_I="funkmamma-intereses",KEY_V="funkmamma-voto-semana";
+function guardados(){return leer(KEY_G,[]);}
+function esGuardado(s){return guardados().indexOf(s)>=0;}
+function alternarGuardado(s){var g=guardados(),i=g.indexOf(s);
+ if(i>=0)g.splice(i,1);else g.push(s);guardar(KEY_G,g);return i<0;}
+function intereses(){return leer(KEY_I,[]);}
+function semanaClave(){var d=new Date(),dia=(d.getDay()+6)%7;
+ d.setDate(d.getDate()-dia+3);var j=new Date(d.getFullYear(),0,4);
+ var sem=1+Math.round(((d-j)/86400000-3+((j.getDay()+6)%7))/7);
+ return d.getFullYear()+"-S"+sem;}
+var toastT;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.className="show";
+ clearTimeout(toastT);toastT=setTimeout(function(){t.className="";},2600);}
+
+/* Formularios sin backend: generan el texto listo para enviar */
+function formulario(id,titulo,intro,campos){
+ return '<section class="bloque" id="form-'+id+'"><h2>'+esc(titulo)+"</h2><p>"+esc(intro)+"</p>"+
+  campos.map(function(c){
+   if(c[3]==="select")return '<div class="campo"><label for="'+id+"-"+c[0]+'">'+esc(c[1])+
+     '</label><select id="'+id+"-"+c[0]+'" data-campo="'+esc(c[1])+'">'+
+     c[2].map(function(o){return "<option>"+esc(o)+"</option>";}).join("")+"</select></div>";
+   if(c[3]==="textarea")return '<div class="campo"><label for="'+id+"-"+c[0]+'">'+esc(c[1])+
+     '</label><textarea id="'+id+"-"+c[0]+'" data-campo="'+esc(c[1])+'" placeholder="'+esc(c[2])+'"></textarea></div>';
+   return '<div class="campo"><label for="'+id+"-"+c[0]+'">'+esc(c[1])+
+     '</label><input id="'+id+"-"+c[0]+'" data-campo="'+esc(c[1])+'" placeholder="'+esc(c[2])+'" autocomplete="off"></div>';
+  }).join("")+
+  '<div class="acciones"><button class="btn" type="button" data-generar="'+id+
+  '" data-titulo="'+esc(titulo)+'">Generar texto para enviar</button></div>'+
+  '<div class="salida" id="salida-'+id+'"><label class="mono" style="font-size:12px;text-transform:uppercase" for="texto-'+id+
+  '">Texto listo: cópialo y envíalo por Instagram a @funkmamma</label>'+
+  '<textarea id="texto-'+id+'" readonly></textarea>'+
+  '<div class="acciones"><button class="btn alt" type="button" data-copiar="'+id+'">Copiar texto</button>'+
+  '<a class="btn alt" style="text-decoration:none" href="https://www.instagram.com/funkmamma/" target="_blank" rel="noopener">Abrir Instagram</a></div></div></section>';}
+function formEvento(){return formulario("evento","Enviar un evento a la agenda",
+ "¿Organizas un concierto, jam, batalla o sesión? Cuéntalo aquí y te preparamos el texto. Solo publicamos fecha, sala y entradas cuando constan confirmadas.",
+ [["nombre","Evento","Ej.: Jam de graffiti en…"],["ciudad","Ciudad","Ej.: Madrid"],
+  ["fecha","Fecha y hora","Solo si está confirmada"],["sala","Sala o spot","Nombre del sitio"],
+  ["categoria","Categoría",CATS.map(function(c){return c.nombre;}),"select"],
+  ["enlace","Enlace oficial","Entradas o cartel, si lo hay"],
+  ["contacto","Contacto","Tu @ o correo para verificar"],
+  ["detalle","Detalle","Artistas, precio si consta, notas","textarea"]]);}
+function formEmergente(){return formulario("emergente","Radar Underground: envía tu maqueta o vídeo",
+ "Beatmakers, MCs, escritores, bailarines y colectivos de barrio: este es vuestro hueco. Genera el texto y mándanos el enlace; lo escucha la redacción del diario.",
+ [["nombre","Nombre artístico","Tu nombre o colectivo"],["ciudad","Ciudad y barrio","Ej.: Vallecas, Madrid"],
+  ["disciplina","Disciplina",["MC / Rap","Beatmaker / DJ","Graffiti","Breaking / Danza","Reggae / Dub / Dancehall","Otro"],"select"],
+  ["enlace","Enlace a maqueta o vídeo","SoundCloud, YouTube, Drive…"],
+  ["contacto","Contacto","Tu @ o correo"],
+  ["detalle","Cuéntanos","Qué haces y qué buscas","textarea"]]);}
+function formSpot(){return formulario("spot","Aporta un spot al Street Map",
+ "Muro legal, skatepark, cancha, tienda de vinilos o de sprays, estudio, sesión soundsystem u open mic: si consta y es real, entra en el mapa tras verificarlo.",
+ [["nombre","Nombre del spot","Cómo se conoce"],["tipo","Tipo",TIPOS_SPOT,"select"],
+  ["ciudad","Ciudad","Ej.: Barcelona"],["zona","Zona o barrio","Sin inventar direcciones"],
+  ["enlace","Enlace","Web o red oficial, si la hay"],
+  ["contacto","Contacto","Tu @ o correo"],
+  ["detalle","Detalle","Horarios, normas del muro, qué se cuece","textarea"]]);}
+
+/* Street Map (sin spots inventados) */
+function streetMap(){
+ var lista=SPOTS.filter(function(s){
+  return (!estado.spotTipo||s.tipo===estado.spotTipo)&&
+         (!estado.spotCiudad||s.ciudad===estado.spotCiudad);});
+ var h='<section class="bloque"><h2>Street Map</h2>'+
+  '<p>La cultura urbana se vive en la calle: muros legales y murales, skateparks y canchas, calistenia y parkour, tiendas de vinilos y sprays, estudios, sesiones soundsystem y open mics.</p>'+
+  chips([["","Todos los tipos"]].concat(TIPOS_SPOT.map(function(t){return[t,t];})),estado.spotTipo,"spot-tipo")+
+  chips([["","Todas las ciudades"]].concat(ciudades().map(function(c){return[c,c];})),estado.spotCiudad,"spot-ciudad");
+ if(lista.length)h+=lista.map(function(s){
+  return '<div class="ficha"><h3>'+esc(s.nombre)+'</h3><p>'+esc(s.tipo)+" · "+esc(s.ciudad)+
+   (s.detalle?"<br>"+esc(s.detalle):"")+"</p></div>";}).join("");
+ else h+='<div class="vacio">Próximamente: aún no hay spots verificados'+
+  (estado.spotTipo||estado.spotCiudad?" con ese filtro":"")+
+  '. El mapa se llena solo con sitios reales: aporta el tuyo abajo.</div>';
+ return h+"</section>"+formSpot();}
+
+/* Glosario, conexiones y DIY */
+function glosarioHTML(){
+ return '<div class="seccion"><h2>Glosario urbano</h2><div class="sub">Archivo educativo · Toca un término</div></div>'+
+  GLOSARIO.map(function(g){var c=cat(g.categoria);
+   return '<details class="termino"><summary>'+esc(g.termino)+'</summary>'+
+    '<div class="subchips"><span class="subchip" style="background:'+c.color+';color:'+c.texto+'">'+esc(c.nombre)+"</span></div>"+
+    "<p>"+esc(g.definicion)+"</p></details>";}).join("");}
+function conexionesHTML(){
+ return '<div class="seccion"><h2>Conexiones históricas</h2><div class="sub">De dónde viene lo que suena hoy</div></div>'+
+  CONEXIONES.map(function(c){return '<div class="ficha"><h3>'+esc(c.titulo)+"</h3><p>"+esc(c.texto)+"</p></div>";}).join("");}
+function diyHTML(){
+ return '<div class="seccion"><h2>Hazlo tú mismo</h2><div class="sub">Recursos DIY de la casa</div></div>'+
+  DIY.map(function(d){var c=cat(d.categoria);
+   return '<div class="ficha" style="border-left-color:'+c.color+'"><h3>'+esc(d.titulo)+
+    '</h3><div class="subchips"><span class="subchip">'+esc(c.nombre)+"</span></div><p>"+esc(d.texto)+"</p></div>";}).join("");}
+
+/* Vistas */
+function onboardingHTML(){
+ var sel=intereses();
+ if(sel.length&&!estado.editarIntereses)return "";
+ return '<section class="bloque"><h2>Hazlo tuyo</h2>'+
+  '<p>Elige tus intereses y el diario ordena tu portada: tu bloque «Para ti» saldrá con esas categorías primero. Se guarda solo en tu móvil, sin registro.</p>'+
+  '<div class="chips" role="group" aria-label="Tus intereses">'+
+  CATS.map(function(c){return '<button class="chip" type="button" data-interes="'+c.id+
+   '" aria-pressed="'+(sel.indexOf(c.id)>=0)+'">'+esc(c.nombre)+"</button>";}).join("")+"</div>"+
+  '<div class="acciones"><button class="btn" type="button" id="btn-intereses">Guardar intereses</button></div></section>';}
+function paraTiHTML(){
+ var sel=intereses();if(!sel.length||estado.editarIntereses)return "";
+ var lista=ARTS.filter(function(a){return sel.indexOf(a.categoria)>=0;});
+ return '<div class="seccion"><h2>Para ti</h2><div class="sub">Según tus intereses · '+
+  sel.map(function(id){return esc(cat(id).nombre);}).join(" · ")+"</div></div>"+
+  (lista.length?lista.map(function(a){return tarjeta(a);}).join(""):
+   '<div class="vacio">Aún no hay artículos de tus categorías. Muy pronto.</div>')+
+  '<p><button class="chip" type="button" id="btn-cambiar-intereses">Cambiar intereses</button></p>';}
+function radarHTML(){
+ var lista=ARTS.filter(function(a){return !a.archivo&&a.categoria!=="archivo-17"&&
+   (!estado.radarCiudad||a.ciudad===estado.radarCiudad);});
+ return '<section class="bloque oscuro"><h2>Radar Underground</h2>'+
+  '<p>Escena local y emergentes, sin competir con las grandes discográficas. Filtra por ciudad o manda tu maqueta.</p>'+
+  chips([["","Todas las ciudades"]].concat(ciudades().map(function(c){return[c,c];})),estado.radarCiudad,"radar-ciudad")+
+  (lista.length?lista.slice(0,3).map(function(a){return tarjeta(a);}).join(""):
+   '<div class="vacio">Nada publicado de esa ciudad todavía. Sé el primero: envía tu maqueta.</div>')+
+  "</section>"+formEmergente();}
+function topSemanalHTML(){
+ var voto=leer(KEY_V,{});
+ var opciones=ARTS.filter(function(a){return !a.archivo&&a.categoria!=="archivo-17";}).slice(0,5);
+ return '<section class="bloque"><h2>Top semanal</h2>'+
+  '<p>Vota la pieza de la semana. Tu voto se guarda en tu móvil; el top se publica en el diario con los votos de la comunidad.</p>'+
+  opciones.map(function(a){var elegido=voto.semana===semanaClave()&&voto.slug===a.slug;
+   return '<button class="btn alt voto" type="button" data-voto="'+a.slug+
+    '" aria-pressed="'+elegido+'">'+(elegido?"✓ ":"")+esc(a.artista)+" — "+esc(a.titular)+"</button>";}).join("")+
+  (voto.semana===semanaClave()?'<p class="mono" style="font-size:12px;text-transform:uppercase">Voto guardado esta semana. Puedes cambiarlo tocando otra pieza.</p>':"")+
+  "</section>";}
+function vistaHoy(){
+ var dest=ARTS.filter(function(a){return a.destacada;})[0]||ARTS[0];
+ var resto=ARTS.filter(function(a){return a!==dest&&!a.agenda&&!a.archivo&&a.categoria!=="archivo-17";});
+ var agenda=ARTS.filter(function(a){return a.agenda;});
+ var archivo=ARTS.filter(function(a){return a.archivo||a.categoria==="archivo-17";});
+ var h='<div class="seccion" style="border-top:0;margin-top:14px"><h2>Hoy en el diario</h2>'+
+  '<div class="sub">Hip hop · Reggae · Dub · Dancehall</div></div>'+onboardingHTML()+
+  tarjeta(dest,"destacada")+paraTiHTML()+
+  '<div class="seccion"><h2>Lo último</h2><div class="sub">Lanzamientos y noticias</div></div>'+
+  resto.map(function(a){return tarjeta(a);}).join("")+topSemanalHTML()+radarHTML();
+ if(agenda.length)h+='<section class="bloque-b"><h2>Agenda</h2>'+
+  '<div class="sub">Cartelera nocturna · Conciertos</div>'+agenda.map(ticket).join("")+
+  '<p style="padding-bottom:14px"><a class="volver" style="color:#7cc7e8" href="#/agenda">Ver toda la agenda y el Street Map →</a></p></section>';
+ h+='<section class="bloque-c"><div class="archivo-cab"><div class="vinilo" aria-hidden="true"></div>'+
+  '<div><h2>Archivo 17 años</h2><div class="sub mono" style="font-size:12px;text-transform:uppercase">Desde 2010 · Pieza a pieza</div></div></div>'+
+  archivo.map(function(a){return tarjeta(a);}).join("")+
+  '<p style="padding-bottom:14px"><a class="volver" href="#/archivo">Entrar al archivo: joyas, glosario y línea de tiempo →</a></p></section>';
+ return h;}
+function vistaAgenda(){
+ var agenda=ARTS.filter(function(a){return a.agenda&&
+  (!estado.agendaCat||a.categoria===estado.agendaCat)&&
+  (!estado.agendaCiudad||a.ciudad===estado.agendaCiudad);});
+ var catsAgenda=[];ARTS.forEach(function(a){if(a.agenda&&catsAgenda.indexOf(a.categoria)<0)catsAgenda.push(a.categoria);});
+ return '<section class="bloque-b" style="margin-top:0"><h2>Agenda</h2>'+
+  '<div class="sub">Cartelera nocturna · Fecha · Ciudad · Sala</div>'+
+  chips([["","Todo"]].concat(catsAgenda.map(function(id){return[id,cat(id).nombre];})),estado.agendaCat,"agenda-cat")+
+  chips([["","Todas las ciudades"]].concat(ciudades().map(function(c){return[c,c];})),estado.agendaCiudad,"agenda-ciudad")+
+  (agenda.length?agenda.map(ticket).join(""):'<div class="vacio">Nada en la agenda con ese filtro por ahora.</div>')+
+  '<p style="color:#d8d0bd;padding-bottom:16px;line-height:1.5">Solo publicamos fecha, sala y entradas cuando constan confirmadas por la organización. Si una ficha dice «por confirmar», es que aún no consta.</p></section>'+
+  formEvento()+streetMap();}
+function vistaCategorias(){
+ return '<div class="seccion" style="border-top:0;margin-top:14px"><h2>Categorías</h2>'+
+  '<div class="sub">Diez secciones, un diario</div></div><div class="grid-cat">'+
+  CATS.map(function(c){var n=ARTS.filter(function(a){return a.categoria===c.id;}).length;
+   return '<a class="cat" href="#/categoria/'+c.id+'"><div class="color" style="background:'+c.color+';color:'+c.texto+'">'+
+    ICONOS[c.icono]+'</div><div class="nombre">'+esc(c.nombre)+'</div>'+
+    '<div class="cuenta">'+(n?n+(n===1?" artículo":" artículos"):"Muy pronto")+'</div>'+
+    '<div class="subs">'+(c.subcategorias||[]).map(function(s){return "<span>"+esc(s)+"</span>";}).join("")+"</div></a>";}).join("")+"</div>"+
+  '<section class="bloque"><h2>'+esc(TRANS.nombre)+'</h2><p>'+esc(TRANS.descripcion)+'</p>'+
+  '<div class="subchips">'+TRANS.etiquetas.map(function(e){
+   return '<button class="subchip" type="button" data-buscar-tag="'+esc(e)+'">#'+esc(e)+"</button>";}).join("")+"</div>"+
+  '<p class="mono" style="font-size:12px;text-transform:uppercase">Sección transversal: vive en etiquetas y en Buscar, no diluye las 10 categorías.</p></section>'+
+  '<section class="bloque"><h2>Escuchar</h2><p>El archivo sonoro de la casa: entrevistas, batallas y sesiones en <strong>FunkMammaYouTV</strong>. Cada artículo lleva además su referencia musical para escucharla al instante.</p>'+
+  '<div class="escuchar"><a class="btn" style="text-decoration:none" href="'+CANAL+'" target="_blank" rel="noopener">▶ FunkMammaYouTV</a></div></section>'+
+  glosarioHTML()+conexionesHTML()+diyHTML();}
+function vistaCategoria(id){
+ if(estado.catId!==id){estado.catId=id;estado.catSub="";}
+ var c=cat(id);
+ var lista=ARTS.filter(function(a){return a.categoria===id&&
+  (!estado.catSub||a.subcategoria===estado.catSub);});
+ var refs=ARTS.filter(function(a){return a.categoria===id;});
+ return '<div class="seccion" style="border-top:0;margin-top:14px"><span class="tag" style="background:'+c.color+';color:'+c.texto+'">'+
+  ICONOS[c.icono]+esc(c.nombre)+'</span><h2 style="margin-top:10px">'+esc(c.nombre)+"</h2>"+
+  '<div class="sub">Subcategorías</div></div>'+
+  chips([["","Todas"]].concat((c.subcategorias||[]).map(function(s){return[s,s];})),estado.catSub,"cat-sub")+
+  (lista.length?lista.map(function(a){return tarjeta(a);}).join(""):
+   '<div class="vacio">Todavía no hay artículos en '+esc(c.nombre)+
+   (estado.catSub?" · "+esc(estado.catSub):"")+'. Muy pronto, en el diario.</div>')+
+  '<section class="bloque"><h2>Escuchar '+esc(c.nombre)+'</h2>'+
+  (refs.length?refs.map(function(a){return '<p>♪ <a href="#/articulo/'+a.slug+'"><strong>'+esc(a.musica)+"</strong></a></p>";}).join(""):
+   "<p>Aún sin referencias en esta sección.</p>")+
+  '<div class="escuchar"><a class="btn" style="text-decoration:none" href="'+CANAL+'" target="_blank" rel="noopener">▶ Archivo en FunkMammaYouTV</a></div></section>'+
+  '<p><a class="volver" href="#/categorias">← Todas las categorías</a></p>';}
+function joyasHTML(){
+ var tipos=["Entrevistas","Batallas","Sesiones","Hitos del medio"];
+ var anios=[];ARCHIVO.joyas.forEach(function(j){if(anios.indexOf(String(j.anio))<0)anios.push(String(j.anio));});
+ anios.sort();
+ var lista=ARCHIVO.joyas.filter(function(j){
+  return (!estado.archTipo||j.tipo===estado.archTipo)&&
+         (!estado.archAnio||String(j.anio)===estado.archAnio);});
+ var h='<div class="seccion"><h2>Joyas del archivo</h2><div class="sub">Con enlace al vídeo completo · Vistas del inventario 2026-12-14</div></div>'+
+  chips([["","Todos los tipos"]].concat(tipos.map(function(t){return[t,t];})),estado.archTipo,"arch-tipo")+
+  chips([["","Todos los años"]].concat(anios.map(function(a){return[a,a];})),estado.archAnio,"arch-anio");
+ if(estado.archTipo==="Hitos del medio")
+  return h+'<div class="vacio">Los hitos del medio están en la línea de tiempo de abajo: 2010–2027.</div>';
+ if(!lista.length)return h+'<div class="vacio">Sin joyas con ese filtro.</div>';
+ return h+lista.map(function(j){
+  return '<a class="joya" href="'+esc(j.url)+'" target="_blank" rel="noopener">'+
+   '<div class="anio">'+j.anio+'</div><div><h3>'+esc(j.titulo)+'</h3>'+
+   '<div class="meta">'+esc(j.tipo)+" · "+esc(j.vistas)+' vistas (2026-12-14)</div></div>'+
+   '<div class="play" aria-hidden="true">▶</div></a>';}).join("");}
+function vistaArchivo(){
+ var archivo=ARTS.filter(function(a){return a.archivo||a.categoria==="archivo-17";});
+ return '<section class="bloque-c" style="margin-top:0"><div class="archivo-cab"><div class="vinilo" aria-hidden="true"></div>'+
+  '<div><h2>Archivo 17 años</h2><div class="mono" style="font-size:12px;text-transform:uppercase">2010 → 2027 · Memoria de la escena</div></div></div>'+
+  archivo.map(function(a){return tarjeta(a);}).join("")+"</section>"+
+  '<div class="datos"><h2>El archivo en datos</h2><table>'+
+  ARCHIVO.datos.map(function(d){return "<tr><th>"+esc(d[0])+"</th><td>"+esc(d[1])+"</td></tr>";}).join("")+
+  "</table></div>"+joyasHTML()+
+  '<div class="seccion"><h2>Línea de tiempo</h2><div class="sub">Solo hitos que constan</div></div>'+
+  '<div class="timeline">'+window.FUNKMAMMA_LINEA_TIEMPO.map(function(x){
+   return '<div class="hito"><div class="anio">'+esc(x.anio)+"</div><p>"+esc(x.texto)+"</p></div>";}).join("")+"</div>"+
+  glosarioHTML()+conexionesHTML()+diyHTML()+
+  '<p style="line-height:1.6">El archivo completo vive en <a href="'+CANAL+'" target="_blank" rel="noopener"><strong>FunkMammaYouTV</strong></a>: entrevistas, batallas y sesiones grabadas por la casa desde 2010. La serie 1/17–17/17 es avance del archivo: aún no está publicada.</p>';}
+function buscarEn(q){
+ q=(q||"").toLowerCase();if(!q)return{arts:[],terms:[]};
+ return{
+  arts:ARTS.filter(function(a){
+   return (a.titular+" "+a.artista+" "+a.entradilla+" "+cat(a.categoria).nombre+" "+
+    (a.subcategoria||"")+" "+(a.etiquetas||[]).join(" ")+" "+(a.ciudad||"")+" "+a.musica)
+    .toLowerCase().indexOf(q)>=0;}),
+  terms:GLOSARIO.filter(function(g){
+   return (g.termino+" "+g.definicion).toLowerCase().indexOf(q)>=0;})};}
+function resultadosHTML(q){
+ if(!q)return "";
+ var r=buscarEn(q);
+ if(!r.arts.length&&!r.terms.length)return '<div class="vacio">Sin resultados para «'+esc(q)+'».</div>';
+ return r.arts.map(function(a){return tarjeta(a);}).join("")+
+  r.terms.map(function(g){return '<details class="termino" open><summary>'+esc(g.termino)+
+   "</summary><p>"+esc(g.definicion)+"</p></details>";}).join("");}
+function vistaBuscar(){
+ var q=estado.buscarTag||"";
+ var g=guardados().map(function(s){return ARTS.filter(function(a){return a.slug===s;})[0];}).filter(Boolean);
+ return '<div class="seccion" style="border-top:0;margin-top:14px"><h2>Buscar</h2>'+
+  '<div class="sub">Artista, tema, ciudad, categoría, subcategoría, etiqueta o glosario</div></div>'+
+  '<label class="mono" for="q" style="font-size:12px;text-transform:uppercase">Qué buscas</label>'+
+  '<input class="buscador" id="q" type="search" placeholder="Ej.: Mala, Toledo, dubplate, riddim…" value="'+esc(q)+'" autocomplete="off">'+
+  '<div class="subchips">'+TRANS.etiquetas.map(function(e){
+   return '<button class="subchip" type="button" data-buscar-tag="'+esc(e)+'">#'+esc(e)+"</button>";}).join("")+"</div>"+
+  '<div id="resultados">'+resultadosHTML(q)+"</div>"+
+  '<div class="seccion"><h2>Guardados</h2><div class="sub">En tu móvil, sin registro</div></div>'+
+  (g.length?g.map(function(a){return tarjeta(a);}).join(""):
+   '<div class="vacio">Aún no has guardado nada. Abre un artículo y toca «Guardar».</div>');}
+function vistaArticulo(slug){
+ var a=ARTS.filter(function(x){return x.slug===slug;})[0];
+ if(!a)return '<div class="vacio">Este artículo no existe (todavía).</div><p><a class="volver" href="#/">← Volver a Hoy</a></p>';
+ var rel=ARTS.filter(function(x){return x.slug!==slug&&x.categoria===a.categoria;});
+ if(rel.length<2)rel=rel.concat(ARTS.filter(function(x){return x.slug!==slug&&x.categoria!==a.categoria;})).slice(0,2);
+ var guardado=esGuardado(slug);
+ return '<article class="art"><a class="volver" href="#/">← Hoy</a><div style="margin-top:14px">'+tag(a)+"</div>"+
+  "<h1>"+esc(a.titular)+'</h1><p class="entradilla">'+esc(a.entradilla)+"</p>"+
+  (a.subcategoria?'<div class="subchips"><span class="subchip">'+esc(a.subcategoria)+"</span>"+
+   (a.etiquetas||[]).map(function(e){return '<button class="subchip" type="button" data-buscar-tag="'+esc(e)+'">#'+esc(e)+"</button>";}).join("")+"</div>":"")+
+  arte(a)+a.cuerpo.map(function(p){return '<p class="cuerpo">'+esc(p)+"</p>";}).join("")+
+  '<div class="musica">♪ Referencia musical<br>'+esc(a.musica)+
+  '<div class="escuchar">'+(a.enlaceEscucha?
+   '<a class="btn" style="text-decoration:none" href="'+esc(a.enlaceEscucha)+'" target="_blank" rel="noopener">▶ Ver / escuchar</a>':"")+
+  '<a class="btn alt" style="text-decoration:none" href="'+CANAL+'" target="_blank" rel="noopener">Archivo FunkMammaYouTV</a></div></div>'+
+  '<div class="datos"><h2>Datos</h2><table>'+
+  a.datos.map(function(d){return "<tr><th>"+esc(d[0])+"</th><td>"+esc(d[1])+"</td></tr>";}).join("")+
+  "</table></div>"+
+  (a.menciones&&a.menciones.length?'<p class="menciones">Cuentas oficiales: '+
+   a.menciones.map(function(m){return '<a href="https://www.instagram.com/'+esc(m)+'/" target="_blank" rel="noopener">@'+esc(m)+"</a>";}).join("")+"</p>":"")+
+  '<div class="acciones"><button class="btn" id="btn-guardar" type="button" aria-pressed="'+guardado+'">'+
+  (guardado?"✓ Guardado":"Guardar")+'</button>'+
+  '<button class="btn alt" id="btn-compartir" type="button">Compartir</button></div>'+
+  '<div class="seccion"><h2>Relacionados</h2></div>'+
+  rel.slice(0,2).map(function(x){return tarjeta(x);}).join("")+"</article>";}
+
+/* Navegación y eventos */
+var NAV=[["#/","Hoy","home"],["#/agenda","Agenda","ticket"],["#/categorias","Categorías","grid"],
+         ["#/archivo","Archivo","vinyl"],["#/buscar","Buscar","search"]];
+function pintarNav(ruta){
+ document.getElementById("nav").innerHTML=NAV.map(function(n){
+  var activa=(n[0]==="#/"&&(ruta===""||ruta==="/"||ruta.indexOf("/articulo")===0))||
+             (n[0]!=="#/"&&ruta.indexOf(n[0].slice(1))===0)||
+             (n[0]==="#/categorias"&&ruta.indexOf("/categoria/")===0);
+  return '<a href="'+n[0]+'"'+(activa?' aria-current="page"':"")+">"+ICONOS[n[2]]+n[1]+"</a>";}).join("");}
+function render(){
+ var ruta=location.hash.replace(/^#/,"")||"/";
+ var partes=ruta.split("/").filter(Boolean);
+ var html,titulo="FunkMamma · Tu diario urbano";
+ if(partes.length===0)html=vistaHoy();
+ else if(partes[0]==="agenda"){html=vistaAgenda();titulo="Agenda · FunkMamma";}
+ else if(partes[0]==="categorias"){html=vistaCategorias();titulo="Categorías · FunkMamma";}
+ else if(partes[0]==="categoria"){html=vistaCategoria(partes[1]);titulo=cat(partes[1]).nombre+" · FunkMamma";}
+ else if(partes[0]==="archivo"){html=vistaArchivo();titulo="Archivo 17 años · FunkMamma";}
+ else if(partes[0]==="buscar"){html=vistaBuscar();titulo="Buscar · FunkMamma";}
+ else if(partes[0]==="articulo"){html=vistaArticulo(partes[1]);
+  var a=ARTS.filter(function(x){return x.slug===partes[1];})[0];
+  if(a)titulo=a.titular+" · FunkMamma";}
+ else html=vistaHoy();
+ document.title=titulo;app.innerHTML=html;pintarNav(ruta);window.scrollTo(0,0);enlazar(partes);}
+function enlazar(partes){
+ function chipsBind(attr,fn){document.querySelectorAll("[data-"+attr+"]").forEach(function(b){
+  b.addEventListener("click",function(){fn(b.getAttribute("data-"+attr));render();});});}
+ chipsBind("agenda-cat",function(v){estado.agendaCat=v;});
+ chipsBind("agenda-ciudad",function(v){estado.agendaCiudad=v;});
+ chipsBind("radar-ciudad",function(v){estado.radarCiudad=v;});
+ chipsBind("cat-sub",function(v){estado.catSub=v;});
+ chipsBind("arch-tipo",function(v){estado.archTipo=v;});
+ chipsBind("arch-anio",function(v){estado.archAnio=v;});
+ chipsBind("spot-tipo",function(v){estado.spotTipo=v;});
+ chipsBind("spot-ciudad",function(v){estado.spotCiudad=v;});
+ document.querySelectorAll("[data-buscar-tag]").forEach(function(b){
+  b.addEventListener("click",function(){estado.buscarTag=b.getAttribute("data-buscar-tag");
+   if(location.hash==="#/buscar")render();else location.hash="#/buscar";});});
+ /* Onboarding de intereses */
+ document.querySelectorAll("[data-interes]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var sel=intereses(),id=b.getAttribute("data-interes"),i=sel.indexOf(id);
+   if(i>=0)sel.splice(i,1);else sel.push(id);
+   guardar(KEY_I,sel);b.setAttribute("aria-pressed",i<0);});});
+ var bi=document.getElementById("btn-intereses");
+ if(bi)bi.addEventListener("click",function(){estado.editarIntereses=false;
+  toast(intereses().length?"Intereses guardados: portada a tu medida":"Sin intereses: portada general");render();});
+ var bc=document.getElementById("btn-cambiar-intereses");
+ if(bc)bc.addEventListener("click",function(){estado.editarIntereses=true;render();});
+ /* Voto top semanal */
+ document.querySelectorAll("[data-voto]").forEach(function(b){
+  b.addEventListener("click",function(){
+   guardar(KEY_V,{semana:semanaClave(),slug:b.getAttribute("data-voto")});
+   toast("Voto guardado para el top semanal");render();});});
+ /* Formularios: generar y copiar texto */
+ document.querySelectorAll("[data-generar]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var id=b.getAttribute("data-generar");
+   var cont=document.getElementById("form-"+id);
+   var lineas=[b.getAttribute("data-titulo")+" · FunkMamma"];
+   cont.querySelectorAll("[data-campo]").forEach(function(f){
+    if(f.value&&f.value.trim())lineas.push(f.getAttribute("data-campo")+": "+f.value.trim());});
+   lineas.push("Enviado desde la app FunkMamma · Tu diario urbano");
+   document.getElementById("texto-"+id).value=lineas.join("\n");
+   document.getElementById("salida-"+id).style.display="block";
+   toast("Texto generado: cópialo y envíalo");});});
+ document.querySelectorAll("[data-copiar]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var t=document.getElementById("texto-"+b.getAttribute("data-copiar"));
+   t.select();
+   if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t.value).then(function(){toast("Texto copiado");},
+     function(){toast("Selecciona y copia el texto");});
+   else toast("Selecciona y copia el texto");});});
+ /* Buscador */
+ var q=document.getElementById("q");
+ if(q)q.addEventListener("input",function(){estado.buscarTag=q.value;
+  document.getElementById("resultados").innerHTML=resultadosHTML(q.value);});
+ /* Guardar y compartir artículo */
+ var bg=document.getElementById("btn-guardar");
+ if(bg&&partes[0]==="articulo")bg.addEventListener("click",function(){
+  var ahora=alternarGuardado(partes[1]);
+  bg.textContent=ahora?"✓ Guardado":"Guardar";bg.setAttribute("aria-pressed",ahora);
+  toast(ahora?"Guardado en tu lista":"Quitado de guardados");});
+ var bcomp=document.getElementById("btn-compartir");
+ if(bcomp&&partes[0]==="articulo")bcomp.addEventListener("click",function(){
+  var a=ARTS.filter(function(x){return x.slug===partes[1];})[0],url=location.href;
+  if(navigator.share)navigator.share({title:a.titular+" · FunkMamma",text:a.entradilla,url:url}).catch(function(){});
+  else if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(url).then(function(){toast("Enlace copiado");},function(){toast(url);});
+  else toast(url);});}
+window.addEventListener("hashchange",render);
+try{document.getElementById("fecha-hoy").textContent=
+ new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}
+var promptInstalar=null;
+window.addEventListener("beforeinstallprompt",function(e){
+ e.preventDefault();promptInstalar=e;
+ document.getElementById("btn-instalar").style.display="inline-block";
+ document.getElementById("btn-instalar-2").style.display="inline-block";});
+function instalar(){if(!promptInstalar)return;promptInstalar.prompt();
+ promptInstalar.userChoice.then(function(){promptInstalar=null;
+  document.getElementById("btn-instalar").style.display="none";
+  document.getElementById("btn-instalar-2").style.display="none";});}
+document.getElementById("btn-instalar").addEventListener("click",instalar);
+document.getElementById("btn-instalar-2").addEventListener("click",instalar);
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("sw.js").catch(function(){});});}
+render();
+})();
+</script>
+</body>
+</html>
