@@ -15,7 +15,11 @@ var ARCHIVOS = [
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(ARCHIVOS); })
+    caches.open(CACHE).then(function (c) {
+      return Promise.all(ARCHIVOS.map(function (u) {
+        return c.add(u).catch(function () {});
+      }));
+    })
       .then(function () { return self.skipWaiting(); })
   );
 });
