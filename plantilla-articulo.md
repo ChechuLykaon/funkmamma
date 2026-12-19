@@ -2,7 +2,7 @@
 
 Copia este bloque, pégalo **al principio** de `FUNKMAMMA_ARTICULOS` en
 `articulos.js` y rellena. Publica a la misma hora que el reel, nunca antes.
-Enlace para caption/story: `https://chechulykaon.github.io/funkmamma/#/articulo/<slug>`
+Enlace para caption/story: `https://funkmamma.github.io/#/articulo/<slug>` (interino: `https://chechulykaon.github.io/funkmamma/#/articulo/<slug>`)
 
 ```js
 {

@@ -6,13 +6,11 @@
 <title>FunkMamma · Tu diario urbano</title>
 <meta name="description" content="FunkMamma, tu diario urbano desde 2010: hip hop, reggae, dub y dancehall. Noticias, lanzamientos, agenda de conciertos y Archivo 17 años.">
 <meta name="theme-color" content="#0b4da2">
-<link rel="canonical" href="https://chechulykaon.github.io/funkmamma/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FunkMamma · Tu diario urbano">
 <meta property="og:title" content="FunkMamma · Tu diario urbano">
 <meta property="og:description" content="Hip hop, reggae, dub y dancehall: noticias, agenda y Archivo 17 años. Desde 2010.">
-<meta property="og:url" content="https://chechulykaon.github.io/funkmamma/">
-<meta property="og:image" content="https://chechulykaon.github.io/funkmamma/assets/LOGO-A_FKM0418.png">
+<meta property="og:image" content="assets/LOGO-A_FKM0418.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <script>
@@ -726,7 +724,7 @@ function mostrarAyudaInstalar(){
     html=(enOtraApp()?
       "<p><strong>Estás dentro de otra app.</strong> Abre esta dirección "+
       "en <strong>Chrome</strong> para poder instalarla: "+
-      "<strong>chechulykaon.github.io/funkmamma</strong></p>":"")+
+      "<strong>"+location.host+location.pathname+"</strong></p>":"")+
       "<p>En Android con Chrome:</p><ol>"+
       "<li>Toca el menú <strong>⋮</strong> de Chrome, arriba a la derecha.</li>"+
       "<li>Elige <strong>Instalar aplicación</strong> "+
@@ -738,7 +736,7 @@ function mostrarAyudaInstalar(){
   }else{
     html="<p>En el ordenador, usa el icono de instalar de la barra de "+
       "direcciones de Chrome o el menú <strong>⋮ → Instalar FunkMamma</strong>. "+
-      "En el móvil, abre <strong>chechulykaon.github.io/funkmamma</strong> "+
+      "En el móvil, abre <strong>"+location.host+location.pathname+"</strong> "+
       "en Chrome y toca «Instalar la app».</p>";
   }
   texto.innerHTML=html;caja.hidden=false;

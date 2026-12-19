@@ -3,9 +3,9 @@
   "short_name": "FunkMamma",
   "description": "Hip hop, reggae, dub y dancehall: noticias, lanzamientos, agenda y Archivo 17 años. Desde 2010.",
   "lang": "es",
-  "id": "/funkmamma/",
-  "start_url": "/funkmamma/",
-  "scope": "/funkmamma/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "display_override": [
     "standalone",

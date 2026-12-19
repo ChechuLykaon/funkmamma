@@ -7,7 +7,10 @@ glosario/conexiones/DIY, participación (enviar evento, top semanal, intereses)
 y el Archivo 17 años reforzado (joyas con enlace, datos fechados, hitos), con el libro de estilo de la casa
 (A diario editorial · B cartelera nocturna · C fanzine vinilo).
 
-URL prevista al publicar: **https://chechulykaon.github.io/funkmamma/**
+URL interina: **https://chechulykaon.github.io/funkmamma/**. Destino decidido
+por Chechu (2026-12-20): cuenta GitHub propia de FunkMamma y app en la raíz de
+**https://funkmamma.github.io/**; el site usa rutas e identidad relativas
+(`./`) para copiarse tal cual al repo `funkmamma.github.io` sin tocar código.
 
 ## Archivos
 
@@ -72,7 +75,7 @@ cada pieza, logo sin modificar, tipografía graffiti nunca como titular.
 - [ ] Compartir abre el menú del móvil o copia el enlace.
 - [ ] «Instalar la app» está siempre visible en Hoy y en el pie; al tocarlo
       sale el diálogo nativo de Chrome o las instrucciones en pantalla.
-      Identidad propia: id/scope/start_url `/funkmamma/`, iconos
+      Identidad relativa: id/scope/start_url `./`, iconos
       `assets/icon-192.png` y `assets/icon-512.png` (logo original escalado).
       Ojo al choque con la app gaming del mismo dominio: cada service
       worker solo borra cachés de su prefijo (`funkmamma-*` aquí).

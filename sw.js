@@ -1,7 +1,7 @@
 /* FunkMamma · Tu diario urbano — caché offline básica.
-   Al publicar artículos nuevos, sube el número de versión (funkmamma-v4, v5…)
+   Al publicar artículos nuevos, sube el número de versión (funkmamma-v5, v6…)
    para que los móviles instalados reciban la actualización. */
-var CACHE = "funkmamma-v3";
+var CACHE = "funkmamma-v4";
 var ARCHIVOS = [
   "./",
   "./index.html",
@@ -39,7 +39,8 @@ self.addEventListener("fetch", function (e) {
   var url;
   try { url = new URL(e.request.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf("/funkmamma/") !== 0) return;
+  var ambito = new URL(self.registration.scope).pathname;
+  if (url.pathname.indexOf(ambito) !== 0) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
       var copia = res.clone();
