@@ -15,6 +15,19 @@
 <meta property="og:image" content="https://chechulykaon.github.io/funkmamma/assets/LOGO-A_FKM0418.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+/* Instalación: captura temprana del prompt y registro inmediato del SW.
+   El botón siempre está visible; nunca espera a beforeinstallprompt. */
+window.__funkmammaPromptInstalar=null;
+window.__funkmammaInstalada=false;
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault();window.__funkmammaPromptInstalar=e;});
+window.addEventListener("appinstalled",function(){
+  window.__funkmammaInstalada=true;window.__funkmammaPromptInstalar=null;});
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+  navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});}
+</script>
+
 <link rel="icon" type="image/png" href="assets/LOGO-A_FKM0418.png">
 <link rel="apple-touch-icon" href="assets/LOGO-A_FKM0418.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +63,11 @@ header.top{border-bottom:4px solid var(--linea);background:var(--papel);
   font:inherit;font-weight:800;font-size:13px;padding:9px 14px;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
 .btn.alt{background:transparent;color:var(--tinta)}
 .btn:active{transform:translateY(1px)}
-#btn-instalar{display:none}
+#btn-instalar,#btn-instalar-2{display:inline-block;min-height:44px}
+#instalar-ayuda{border:3px solid var(--tinta);background:#fff;padding:16px;margin:16px 0}
+#instalar-ayuda h2{font-size:26px;margin-bottom:8px}
+#instalar-ayuda p,#instalar-ayuda li{line-height:1.55}
+#instalar-ayuda ol{margin:8px 0;padding-left:22px}
 .filete{border-top:1px solid var(--linea);margin-top:2px}
 
 /* Etiquetas de categoría */
@@ -211,6 +228,12 @@ select.ciudad{font:inherit;font-weight:800;padding:9px;border:2px solid var(--ti
   <div class="filete"></div>
 </header>
 
+
+<div class="wrap" id="instalar-ayuda" role="dialog" aria-labelledby="instalar-ayuda-titulo" hidden>
+  <h2 id="instalar-ayuda-titulo">Instalar FunkMamma</h2>
+  <div id="instalar-ayuda-texto"></div>
+  <button class="btn alt" id="instalar-ayuda-cerrar" type="button">Cerrar</button>
+</div>
 <main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
 
 <footer class="wrap">
@@ -220,7 +243,7 @@ select.ciudad{font:inherit;font-weight:800;padding:9px;border:2px solid var(--ti
     <a href="https://www.facebook.com/share/1HRkX7vZPF/" target="_blank" rel="noopener">Facebook</a>
     <a href="https://youtube.com/@funkmammayoutv" target="_blank" rel="noopener">YouTube</a>
   </div>
-  <button class="btn alt" id="btn-instalar-2" type="button" style="display:none">Instalar la app</button>
+  <button class="btn alt" id="btn-instalar-2" type="button">Instalar la app</button>
   <p>FunkMamma · Tu diario urbano · Desde 2010</p>
 </footer>
 
@@ -662,20 +685,109 @@ function enlazar(partes){
 window.addEventListener("hashchange",render);
 try{document.getElementById("fecha-hoy").textContent=
  new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}
-var promptInstalar=null;
+/* Instalación de la app: botón siempre visible.
+   Prompt nativo si Chrome lo ofrece; si no, un reintento (actualizar SW
+   y recargar una sola vez) y después instrucciones en pantalla. */
+var botonesInstalar=[document.getElementById("btn-instalar"),
+                     document.getElementById("btn-instalar-2")];
+function esStandalone(){
+  return (window.matchMedia&&
+    (window.matchMedia("(display-mode: standalone)").matches||
+     window.matchMedia("(display-mode: fullscreen)").matches||
+     window.matchMedia("(display-mode: minimal-ui)").matches))||
+    window.navigator.standalone===true||window.__funkmammaInstalada;}
+function pintarBotonesInstalar(){
+  var instalada=esStandalone();
+  botonesInstalar.forEach(function(b){
+    if(!b)return;
+    b.textContent=instalada?"✓ App instalada":"📱 Instalar la app";
+    b.setAttribute("aria-label",instalada?
+      "FunkMamma ya está instalada en este móvil":
+      "Instalar la app FunkMamma en este móvil");});}
+function esIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
+function esAndroid(){return /android/i.test(navigator.userAgent);}
+function enOtraApp(){
+  return /instagram|fban|fbav|fb_iab|tiktok|twitter|line\/|micromessenger/i
+    .test(navigator.userAgent);}
+function mostrarAyudaInstalar(){
+  var caja=document.getElementById("instalar-ayuda"),
+      texto=document.getElementById("instalar-ayuda-texto"),html="";
+  if(esStandalone()){
+    html="<p><strong>Ya estás dentro de la app instalada.</strong> "+
+      "Busca el icono <strong>FunkMamma</strong> con el logo en tu "+
+      "pantalla de inicio o en el cajón de aplicaciones.</p>";
+  }else if(esIOS()){
+    html="<p>En iPhone se instala desde Safari:</p><ol>"+
+      "<li>Abre esta página en <strong>Safari</strong>.</li>"+
+      "<li>Toca <strong>Compartir</strong> (el cuadrado con la flecha).</li>"+
+      "<li>Elige <strong>Añadir a pantalla de inicio</strong> y confirma.</li></ol>"+
+      "<p>Quedará el icono <strong>FunkMamma</strong> con el logo.</p>";
+  }else if(esAndroid()){
+    html=(enOtraApp()?
+      "<p><strong>Estás dentro de otra app.</strong> Abre esta dirección "+
+      "en <strong>Chrome</strong> para poder instalarla: "+
+      "<strong>chechulykaon.github.io/funkmamma</strong></p>":"")+
+      "<p>En Android con Chrome:</p><ol>"+
+      "<li>Toca el menú <strong>⋮</strong> de Chrome, arriba a la derecha.</li>"+
+      "<li>Elige <strong>Instalar aplicación</strong> "+
+      "(en algunos móviles: <strong>Añadir a pantalla principal</strong>).</li>"+
+      "<li>Confirma <strong>Instalar</strong>.</li></ol>"+
+      "<p>Si Chrome dice que ya está instalada, busca el icono "+
+      "<strong>FunkMamma</strong> con el logo en el cajón de aplicaciones: "+
+      "es distinto del icono de gaming.</p>";
+  }else{
+    html="<p>En el ordenador, usa el icono de instalar de la barra de "+
+      "direcciones de Chrome o el menú <strong>⋮ → Instalar FunkMamma</strong>. "+
+      "En el móvil, abre <strong>chechulykaon.github.io/funkmamma</strong> "+
+      "en Chrome y toca «Instalar la app».</p>";
+  }
+  texto.innerHTML=html;caja.hidden=false;
+  caja.scrollIntoView({behavior:"smooth",block:"start"});}
+document.getElementById("instalar-ayuda-cerrar")
+  .addEventListener("click",function(){
+    document.getElementById("instalar-ayuda").hidden=true;});
+function instalar(){
+  if(esStandalone()){mostrarAyudaInstalar();return;}
+  var prompt=window.__funkmammaPromptInstalar;
+  if(prompt){
+    window.__funkmammaPromptInstalar=null;
+    prompt.prompt();
+    prompt.userChoice.then(function(eleccion){
+      if(eleccion&&eleccion.outcome==="accepted"){
+        window.__funkmammaInstalada=true;pintarBotonesInstalar();
+        toast("FunkMamma instalada: busca su icono en tu móvil");}
+      else mostrarAyudaInstalar();
+    }).catch(function(){mostrarAyudaInstalar();});
+    return;}
+  if(esIOS()){mostrarAyudaInstalar();return;}
+  var yaReintentado=false;
+  try{yaReintentado=sessionStorage.getItem("funkmamma-instalar-reintento")==="1";}
+  catch(e){}
+  if(!yaReintentado){
+    try{sessionStorage.setItem("funkmamma-instalar-reintento","1");}catch(e){}
+    toast("Preparando la instalación…");
+    var listo=("serviceWorker" in navigator)?
+      navigator.serviceWorker.getRegistration("./")
+        .then(function(reg){return reg?reg.update():null;})
+        .catch(function(){}):Promise.resolve();
+    listo.then(function(){setTimeout(function(){location.reload();},600);});
+    return;}
+  mostrarAyudaInstalar();}
+botonesInstalar.forEach(function(b){
+  if(b)b.addEventListener("click",instalar);});
+window.addEventListener("appinstalled",function(){
+  window.__funkmammaInstalada=true;pintarBotonesInstalar();
+  toast("FunkMamma instalada: busca su icono en tu móvil");});
 window.addEventListener("beforeinstallprompt",function(e){
- e.preventDefault();promptInstalar=e;
- document.getElementById("btn-instalar").style.display="inline-block";
- document.getElementById("btn-instalar-2").style.display="inline-block";});
-function instalar(){if(!promptInstalar)return;promptInstalar.prompt();
- promptInstalar.userChoice.then(function(){promptInstalar=null;
-  document.getElementById("btn-instalar").style.display="none";
-  document.getElementById("btn-instalar-2").style.display="none";});}
-document.getElementById("btn-instalar").addEventListener("click",instalar);
-document.getElementById("btn-instalar-2").addEventListener("click",instalar);
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
- window.addEventListener("load",function(){
-  navigator.serviceWorker.register("sw.js").catch(function(){});});}
+  e.preventDefault();window.__funkmammaPromptInstalar=e;});
+pintarBotonesInstalar();
+/* Si venimos del reintento y Chrome sigue sin ofrecer prompt, ayuda directa. */
+try{
+  if(sessionStorage.getItem("funkmamma-instalar-reintento")==="1"&&
+     !esStandalone()){
+    setTimeout(function(){
+      if(!window.__funkmammaPromptInstalar)mostrarAyudaInstalar();},2500);}
+}catch(e){}
 render();
 })();
 </script>

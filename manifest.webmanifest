@@ -1,1 +1,38 @@
-{"background_color":"#f7f3ea","description":"Hip hop, reggae, dub y dancehall: noticias, lanzamientos, agenda y Archivo 17 años. Desde 2010.","display":"standalone","icons":[{"purpose":"any","sizes":"400x400","src":"assets/LOGO-A_FKM0418.png","type":"image/png"},{"purpose":"any","sizes":"400x400","src":"assets/LOGO-B_FKM0418.png","type":"image/png"}],"lang":"es","name":"FunkMamma · Tu diario urbano","orientation":"portrait","scope":"./","short_name":"FunkMamma","start_url":"./","theme_color":"#0b4da2"}
+{
+  "name": "FunkMamma · Tu diario urbano",
+  "short_name": "FunkMamma",
+  "description": "Hip hop, reggae, dub y dancehall: noticias, lanzamientos, agenda y Archivo 17 años. Desde 2010.",
+  "lang": "es",
+  "id": "/funkmamma/",
+  "start_url": "/funkmamma/",
+  "scope": "/funkmamma/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f7f3ea",
+  "theme_color": "#0b4da2",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/LOGO-A_FKM0418.png",
+      "sizes": "400x400",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

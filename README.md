@@ -70,7 +70,12 @@ cada pieza, logo sin modificar, tipografía graffiti nunca como titular.
 - [ ] Buscar encuentra por artista, ciudad y categoría.
 - [ ] Guardar un artículo, recargar y comprobar que sigue en Guardados.
 - [ ] Compartir abre el menú del móvil o copia el enlace.
-- [ ] «Instalar la app» aparece en Chrome Android y el icono es el logo.
+- [ ] «Instalar la app» está siempre visible en Hoy y en el pie; al tocarlo
+      sale el diálogo nativo de Chrome o las instrucciones en pantalla.
+      Identidad propia: id/scope/start_url `/funkmamma/`, iconos
+      `assets/icon-192.png` y `assets/icon-512.png` (logo original escalado).
+      Ojo al choque con la app gaming del mismo dominio: cada service
+      worker solo borra cachés de su prefijo (`funkmamma-*` aquí).
 - [ ] Sin scroll horizontal a 390 px; logo nítido y sin deformar.
 - [ ] Subcategorías filtran en cada categoría; etiquetas buscan en Buscar.
 - [ ] Archivo: joyas filtran por tipo/año y abren su vídeo; glosario abre.
