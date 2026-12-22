@@ -388,6 +388,17 @@ body.oscuro{--papel:#0a163a;--tinta:#f4efe2;--linea:#7cc7e8;background:#0a163a;c
 body.oscuro .card,body.oscuro .filas-cat,body.oscuro .cat{background:#10204f;color:#f4efe2}
 body.oscuro .btn.alt{background:transparent;color:#f4efe2;border-color:#f4efe2}
 .precio-t{font-family:"Space Mono",monospace;font-weight:900;color:#f2b705}
+/* Agenda UX 2026-12-22 (idea 12 aprobada): cartel grande sin recortar + precio visible */
+.ticket{flex-direction:column}
+.ticket .cartel,.ticket .cartel-grande{width:100%;min-height:0;margin:0;border-radius:0;background:#08080c}
+.ticket .cartel img,.ticket .cartel-grande img{position:static;width:100%;height:auto;max-height:430px;object-fit:contain;background:#08080c}
+.ticket .cartel .cartel-txt,.ticket .cartel-grande .cartel-txt{position:static;padding:14px 16px;background:none;font-size:20px}
+.ticket .cartel-grande .cartel-txt span{display:block;font-family:"Space Mono",monospace;font-size:11px;color:var(--celeste);margin-top:4px}
+.ticket .fecha-t{align-self:flex-start;margin:12px 14px 0;border-radius:999px;padding:5px 12px}
+.precio-pill{display:inline-block;background:#f2b705;color:#17130c;font-weight:900;border-radius:999px;padding:5px 12px;font-size:14px;margin:8px 0 2px}
+.precio-pill.libre{background:#00c853;color:#04150a}
+.precio-pill.por-confirmar{background:transparent;color:#d8d0bd;border:1px dashed #8f8a7d;font-weight:700}
+
 
 /* ===== Secciones 2027 (estreno 1 ene 2027) ===== */
 /* Etiqueta NUEVO: solo enero y febrero de 2027; desaparece el 1 de marzo. */
@@ -4938,7 +4949,7 @@ function vistaSalas(){
 
 /* El Muro: servicios de la escena, sin anuncios inventados. Promo: 1 mes destacado gratis al lanzar; despues suscripcion PROMOCION PAGADA con caducidad. CS Audiovisual destacado con descuento del 100% para siempre. */
 var CLASIFICADOS_CATS=["Productores","Estudios","Foto y vídeo","Salas y espacios","Diseño"];
-var CLASIFICADOS=[{"categoria": "Foto y vídeo", "titulo": "CS Audiovisual", "sub": "Realización audiovisual · Fotografía de conciertos · Eventos", "ciudad": "Madrid", "logo": "assets/clasificados/cs-audiovisual.png", "destacado": true, "promo": {"tipo": "gratuita", "permanente": true, "descuento": 100}, "descripcion": "Soluciones audiovisuales completas para eventos, cuidando cada detalle técnico. Realización y edición de videoclips, sesiones y directos, fotografía de conciertos y producción de eventos de cultura urbana. Detrás está Chechu Lykaon, fundador y director de FunkMamma desde 2010: dirección, cámara y edición en trabajos como «Movimientos Tácticos» de FJ Ramos (VKR) y «El Abecedario» de Rapsoda, y organización de la SHIKILLO BATTLE en el Shikillo Festival (2017–2019).", "tags": ["Videoclips", "Directos", "Foto de conciertos", "Rebranding y contenido", "Eventos"], "contacto": "@cs_audiovisual_madrid", "enlace": "https://www.linkedin.com/company/cs-audiovisual-madrid", "enlaceTxt": "LinkedIn", "web": "https://www.cs-audiovisual.com"}]; /* gratis al lanzar; destacado de pago despues, activado a mano tras OK de Chechu */ /* editable: {categoria,titulo,nombre,ciudad,descripcion,contacto} */
+var CLASIFICADOS=[{"categoria": "Foto y vídeo", "titulo": "CS Audiovisual", "sub": "Realización audiovisual · Fotografía de conciertos · Eventos", "ciudad": "Madrid", "logo": "assets/clasificados/cs-audiovisual.png", "destacado": true, "fundador": true, "promo": {"tipo": "gratuita", "permanente": true, "descuento": 100}, "descripcion": "Soluciones audiovisuales completas para eventos, cuidando cada detalle técnico. Realización y edición de videoclips, sesiones y directos, fotografía de conciertos y producción de eventos de cultura urbana. Detrás está Chechu Lykaon, fundador y director de FunkMamma desde 2010: dirección, cámara y edición en trabajos como «Movimientos Tácticos» de FJ Ramos (VKR) y «El Abecedario» de Rapsoda, y organización de la SHIKILLO BATTLE en el Shikillo Festival (2017–2019).", "tags": ["Videoclips", "Directos", "Foto de conciertos", "Rebranding y contenido", "Eventos"], "contacto": "@cs_audiovisual_madrid", "enlace": "https://www.linkedin.com/company/cs-audiovisual-madrid", "enlaceTxt": "LinkedIn", "web": "https://www.cs-audiovisual.com"}]; /* gratis al lanzar; destacado de pago despues, activado a mano tras OK de Chechu */ /* editable: {categoria,titulo,nombre,ciudad,descripcion,contacto} */
 function formClasificado(){
  return formulario("clasificado","Pega tu anuncio en El Muro",
   "Productores, estudios, foto y vídeo, salas y diseño de la escena: genera el texto y envíalo al buzón buzon.funkmamma@gmail.com. Solo cultura urbana (hip hop, reggae, dub, dancehall, AfroBeat, graffiti, deporte y moda urbana): en El Muro solo se sale como destacado, con el primer mes gratis en el lanzamiento, y nada se publica directo: la redacción lo revisa y Chechu da el visto bueno antes de que aparezca. Sin datos inventados: si no consta, no se anuncia.",
@@ -4955,10 +4966,10 @@ function promoActiva(c){if(!c.promo)return !!c.destacado;if(c.promo.permanente)r
 function vistaClasificados(){
  var lista=CLASIFICADOS.filter(function(c){return !estado.clasifCat||c.categoria===estado.clasifCat;}).slice().sort(function(a,b){return (promoActiva(b)?1:0)-(promoActiva(a)?1:0);});
  var h='<div class="seccion" style="border-top:0;margin-top:14px"><h2>El Muro'+etiquetaNuevoHTML()+'</h2>'+
- '<div class="sub">Servicios de la cultura urbana, de la escena para la escena</div></div>'+
+ '<div class="sub">Servicios de la cultura urbana, de la escena para la escena · '+CLASIFICADOS.length+(CLASIFICADOS.length===1?' anuncio real':' anuncios reales')+'</div></div>'+
  chips([["","Todo"]].concat(CLASIFICADOS_CATS.map(function(c){return[c,c];})),estado.clasifCat,"clasif-cat");
  if(lista.length)h+=lista.map(function(c){
-  return '<section class="clasif-ficha"><div class="kicker">'+esc(c.categoria)+(c.ciudad?" · "+esc(c.ciudad):"")+(promoActiva(c)&&c.promo&&c.promo.tipo==="pagada"?" · PROMOCIÓN PAGADA":promoActiva(c)&&c.promo&&c.promo.tipo==="lanzamiento"?" · PROMOCIÓN DE LANZAMIENTO":promoActiva(c)?" · ★ Destacado":"")+"</div>"+
+  return '<section class="clasif-ficha"><div class="kicker">'+esc(c.categoria)+(c.ciudad?" · "+esc(c.ciudad):"")+(promoActiva(c)&&c.promo&&c.promo.tipo==="pagada"?" · PROMOCIÓN PAGADA":promoActiva(c)&&c.promo&&c.promo.tipo==="lanzamiento"?" · PROMOCIÓN DE LANZAMIENTO":promoActiva(c)?" · ★ Destacado":"")+(c.fundador?" · 🏅 Fundador de El Muro":"")+"</div>"+
   (c.logo?'<img src="'+esc(c.logo)+'" alt="Logo '+esc(c.titulo||c.nombre)+'" style="width:110px;height:110px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;display:block;margin:10px 0" loading="lazy">':"")+
   "<h3>"+esc(c.titulo||c.nombre)+"</h3>"+(c.sub?'<p><strong>'+esc(c.sub)+"</strong></p>":"")+"<p>"+esc(c.descripcion||"")+"</p>"+
   (c.tags&&c.tags.length?'<p>'+c.tags.map(function(t){return '<span class="chip">'+esc(t)+"</span>";}).join(" ")+"</p>":"")+
@@ -4967,6 +4978,8 @@ function vistaClasificados(){
   (c.enlace&&/^https:\/\//.test(c.enlace)?'<a href="'+esc(c.enlace)+'" target="_blank" rel="noopener">'+esc(c.enlaceTxt||"Enlace oficial")+' ↗</a>':"")+
   (c.web&&/^https:\/\//.test(c.web)?'<a href="'+esc(c.web)+'" target="_blank" rel="noopener">Web oficial ↗</a>':"")+
   "</p></section>";}).join("");
+ h+=CLASIFICADOS_CATS.filter(function(cat){return (!estado.clasifCat||estado.clasifCat===cat)&&!CLASIFICADOS.some(function(c){return c.categoria===cat;});}).map(function(cat){
+  return '<section class="clasif-ficha muro-hueco"><div class="kicker">'+esc(cat)+'</div><h3>Sé el primero en '+esc(cat)+'</h3><p>Este hueco está libre: sin anuncios inventados, solo servicios reales de la escena. Pega el tuyo en el lanzamiento y conserva para siempre el sello 🏅 Fundador de El Muro.</p></section>';}).join("");
  h+='<section class="bloque"><h2>Destaca en El Muro</h2>'+
  '<div class="muro-planes">'+
  
@@ -4975,7 +4988,7 @@ function vistaClasificados(){
  '</div>'+
  '<h3>Pack Agencia · lotes de anuncios</h3>'+
  '<p>Para agencias de comunicación y promotoras que gestionan varios artistas, salas o servicios: lotes de anuncios destacados <strong>desde 59,99 €</strong>, con una sola aprobación y un solo pago por PayPal. El lote concreto —número de anuncios, duración y precio final— te lo cerramos por privado según lo que necesites.</p>'+
- '<p>🎉 <strong>Lanzamiento:</strong> el primer mes de destacado es gratis y, si contratas antes del 15 de febrero, tienes un <strong>20% de descuento</strong>: 11,99 € el mes y 23,99 € el trimestre.</p>'+
+ '<p>🎉 <strong>Lanzamiento:</strong> el primer mes de destacado es gratis, quien pegue su anuncio en el lanzamiento conserva el sello 🏅 Fundador de El Muro, y si contratas antes del 15 de febrero, tienes un <strong>20% de descuento</strong>: 11,99 € el mes y 23,99 € el trimestre.</p>'+
  '<p>Pago seguro con <strong>PayPal</strong>: primero solicitas el destacado y, tras el visto bueno de Chechu, te enviamos el enlace de pago con el concepto de tu anuncio. Sin aprobación no se cobra nada. Al vencer la promoción, tu anuncio deja de salir en El Muro hasta renovar.</p>'+
  (function(){var dto=new Date()<=new Date("2027-02-15T23:59:59+01:00");var m=dto?"11.99":"14.99";var t=dto?"23.99":"29.99";
   return '<div class="muro-pago"><a class="btn" href="mailto:buzon.funkmamma@gmail.com?subject='+encodeURIComponent("[El Muro] Solicito destacado 30 días")+'&body='+encodeURIComponent("Hola FunkMamma, quiero destacar mi anuncio en El Muro durante 30 días ("+m.replace(".",",")+" €). Mi anuncio es: ")+'">Solicitar destacado 30 días · '+m.replace(".",",")+' €</a>'+
@@ -4985,9 +4998,6 @@ function vistaClasificados(){
   '<a class="btn alt" href="mailto:buzon.funkmamma@gmail.com?subject='+encodeURIComponent("[El Muro] Pack Agencia 10 anuncios")+'&body='+encodeURIComponent("Hola FunkMamma, somos una agencia y queremos un lote de 10 anuncios destacados en El Muro. Nuestros anuncios son: ")+'">Solicitar Pack Agencia · 10 anuncios</a></div>';})()+
  '</section>';
  h+='<section class="bloque"><h2>Tips</h2><p>💡 Pega tu anuncio como destacado: primer mes gratis en el lanzamiento. Al vencer, deja de salir hasta renovar.</p></section>';
- if(!lista.length)h+='<div class="vacio">Pega el primer anuncio en El Muro'+
-  (estado.clasifCat?" en "+esc(estado.clasifCat):"")+
-  '. Si produces, grabas, fotografías, diseñas o tienes una sala, este es tu hueco.</div>';
  return h+formClasificado();}
 
 /* Efemérides: estructura editable por MM-DD, verificadas diciembre/enero */
@@ -5391,17 +5401,20 @@ function cartelEvento(e,grande){
   var nombre=(e.artista||e.titulo||"").split(/[·\-–]/)[0].trim().toLowerCase();
   if(nombre.length>3)art=ARTS.filter(function(a){return a.imagen&&(a.titular+" "+(a.artista||"")).toLowerCase().indexOf(nombre)>-1;})[0];}
  var img=(e.cartel||(art&&art.imagen))||"";
- var txt='<div class="cartel-txt">'+(grande?"<b>":"")+esc(e.artista||e.titulo)+(grande?"</b>":"")+
+ var txt=img&&grande?"":'<div class="cartel-txt">'+(grande?"<b>":"")+esc(e.artista||e.titulo)+(grande?"</b>":"")+
   (grande?'<span>'+esc(fechaBonita(e.fecha))+" · "+esc(e.ciudad||e.provincia||"")+"</span>":"")+"</div>";
  return '<div class="'+(grande?"cartel-grande":"cartel")+'" style="background:'+c.color+'">'+
   (img?'<img loading="lazy" decoding="async" src="'+esc(img)+'" alt="Cartel · '+esc(e.titulo)+'">':"")+txt+"</div>";}
-function ticketEvento(e,compacto){
+function ticketEvento(e){
  var href=e.slugArticulo?("#/articulo/"+e.slugArticulo):("#/evento/"+e.id);
  var c=cat(e.categoria);
- return '<a class="ticket'+(compacto?' ticket-compacto':'')+'" href="'+href+'">'+cartelEvento(e)+'<div class="fecha-t">'+esc(fechaBonita(e.fecha).toUpperCase())+'</div>'+
+ var precio=precioCorto(e);
+ var pill=precio?'<span class="precio-pill'+(/libre|gratis/i.test(precio)?" libre":"")+'">'+esc(precio)+'</span>'
+   :'<span class="precio-pill por-confirmar">Precio por confirmar</span>';
+ return '<a class="ticket" href="'+href+'">'+cartelEvento(e,true)+'<div class="fecha-t">'+esc(fechaBonita(e.fecha).toUpperCase())+(e.hora?" · "+esc(e.hora):"")+'</div>'+
    '<div class="cuerpo">'+(e.destacado?'<span class="tag" style="background:#f2b705;color:#17130c">★ Destacado</span> ':'')+'<span class="tag" style="background:'+c.color+';color:'+c.texto+'">'+ICONOS[c.icono]+esc(c.nombre)+'</span>'+
-  '<h3>'+esc(e.titulo)+'</h3><p>'+esc(e.descripcion||"")+'</p>'+
-   '<div class="meta">'+esc([e.ciudad,e.provincia,e.sala].filter(Boolean).join(" · "))+(precioCorto(e)?' · <span class="precio-t">'+esc(precioCorto(e))+'</span>':"")+
+  '<h3>'+esc(e.titulo)+'</h3>'+pill+'<p>'+esc(e.descripcion||"")+'</p>'+
+   '<div class="meta">'+esc([e.ciudad,e.provincia,e.sala].filter(Boolean).join(" · "))+
   (e.fechaFin&&e.fechaFin!==e.fecha?" · hasta "+esc(fechaBonita(e.fechaFin)):"")+'</div></div></a>';}
 function calMesHTML(){
  var ref=estado.agendaMes; /* YYYY-MM */
